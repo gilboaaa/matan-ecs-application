@@ -1,0 +1,15 @@
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+scrape_configs:
+  - job_name: 'ecs-app'
+    dns_sd_configs:
+      - names:
+          # דוגמה: SRV record עבור השירות באפליקציה; תתאים לשמות שב-Terraform למטה
+          - '_metrics._tcp.app.svc.local'
+        type: SRV
+        refresh_interval: 30s
+    metrics_path: /metrics
+
+# אפשר להוסיף rule_files ו-alerts לפי הצורך
